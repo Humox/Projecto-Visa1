@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE4EF" />
+      <stop offset="100%" stop-color="#F4F6F9" />
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8D3E1" />
+      <stop offset="100%" stop-color="#B0BECE" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0F223D" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)" />
+  <rect width="800" height="600" fill="url(#grid)" />
+  <path d="M0 390 L140 315 L290 355 L460 280 L650 335 L800 295 L800 600 L0 600 Z" fill="url(#hill)" />
+  <!-- Ground plaza -->
+  <rect x="0" y="450" width="800" height="150" fill="#E2E8F0" />
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#0F223D" stroke-opacity="0.2" stroke-width="2" />
+  <!-- Main school wing -->
+  <rect x="110" y="255" width="580" height="195" fill="#FFFFFF" stroke="#0F223D" stroke-width="3" />
+  <!-- Roof parapet -->
+  <rect x="96" y="232" width="608" height="26" fill="#0F223D" />
+  <rect x="96" y="255" width="608" height="6" fill="#E85D04" />
+  <!-- Second floor overhang / canopy -->
+  <rect x="330" y="340" width="140" height="14" fill="#0F223D" />
+  <!-- Entrance doorway -->
+  <rect x="362" y="354" width="76" height="96" fill="#1F314C" />
+  <line x1="400" y1="354" x2="400" y2="450" stroke="#EAF1FF" stroke-width="2" />
+  <!-- Windows left wing -->
+  <g fill="#EAF1FF" stroke="#0F223D" stroke-width="2">
+    <rect x="145" y="285" width="52" height="58" />
+    <rect x="215" y="285" width="52" height="58" />
+    <rect x="285" y="285" width="32" height="58" />
+    <rect x="145" y="368" width="52" height="48" />
+    <rect x="215" y="368" width="52" height="48" />
+    <rect x="285" y="368" width="32" height="48" />
+  </g>
+  <!-- Windows right wing -->
+  <g fill="#EAF1FF" stroke="#0F223D" stroke-width="2">
+    <rect x="483" y="285" width="32" height="58" />
+    <rect x="533" y="285" width="52" height="58" />
+    <rect x="603" y="285" width="52" height="58" />
+    <rect x="483" y="368" width="32" height="48" />
+    <rect x="533" y="368" width="52" height="48" />
+    <rect x="603" y="368" width="52" height="48" />
+  </g>
+  <!-- Concrete steps -->
+  <rect x="342" y="450" width="116" height="12" fill="#CBD5E1" stroke="#0F223D" stroke-width="1.5" />
+  <rect x="328" y="462" width="144" height="12" fill="#CBD5E1" stroke="#0F223D" stroke-width="1.5" />
+  <!-- Blueprint corner marks -->
+  <g stroke="#0F223D" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M28 52 L28 28 L52 28" />
+    <path d="M748 28 L772 28 L772 52" />
+    <path d="M28 548 L28 572 L52 572" />
+    <path d="M748 572 L772 572 L772 548" />
+  </g>
+  <line x1="110" y1="510" x2="690" y2="510" stroke="#0F223D" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="6 4" />
+  <text x="400" y="540" text-anchor="middle" font-family="Archivo, sans-serif" font-size="18" font-weight="600" fill="#0F223D" letter-spacing="1.5">COLEGIO MAMIÑA · INFRAESTRUCTURA EDUCACIONAL</text>
+</svg>

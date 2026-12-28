@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F223D" />
+      <stop offset="100%" stop-color="#1F314C" />
+    </linearGradient>
+    <pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <rect width="800" height="600" fill="url(#bpGrid)" />
+  <!-- Outer concrete apron -->
+  <rect x="92" y="102" width="616" height="356" rx="6" fill="#CBD5E1" fill-opacity="0.18" stroke="#D6E3FF" stroke-opacity="0.5" stroke-width="2" />
+  <!-- Epoxy court surface -->
+  <rect x="120" y="130" width="560" height="300" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="4" />
+  <!-- Center line & circle -->
+  <line x1="400" y1="130" x2="400" y2="430" stroke="#FFFFFF" stroke-width="4" />
+  <circle cx="400" cy="280" r="52" fill="#E85D04" stroke="#FFFFFF" stroke-width="4" />
+  <circle cx="400" cy="280" r="14" fill="none" stroke="#FFFFFF" stroke-width="3" />
+  <!-- Left key & arc -->
+  <rect x="120" y="210" width="104" height="140" fill="#E85D04" stroke="#FFFFFF" stroke-width="3.5" />
+  <path d="M224 235 A 45 45 0 0 1 224 325" fill="none" stroke="#FFFFFF" stroke-width="3.5" />
+  <path d="M120 165 A 125 125 0 0 1 120 395" fill="none" stroke="#FFFFFF" stroke-width="3" />
+  <!-- Right key & arc -->
+  <rect x="576" y="210" width="104" height="140" fill="#E85D04" stroke="#FFFFFF" stroke-width="3.5" />
+  <path d="M576 235 A 45 45 0 0 0 576 325" fill="none" stroke="#FFFFFF" stroke-width="3.5" />
+  <path d="M680 165 A 125 125 0 0 0 680 395" fill="none" stroke="#FFFFFF" stroke-width="3" />
+  <!-- Inner futsal arcs -->
+  <path d="M120 245 A 35 35 0 0 1 120 315" fill="none" stroke="#FFDBCD" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M680 245 A 35 35 0 0 0 680 315" fill="none" stroke="#FFDBCD" stroke-width="2" stroke-dasharray="6 4" />
+  <!-- Subtle technical corner ticks -->
+  <g stroke="#D6E3FF" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+    <path d="M36 60 L36 36 L60 36" />
+    <path d="M740 36 L764 36 L764 60" />
+    <path d="M36 540 L36 564 L60 564" />
+    <path d="M740 564 L764 564 L764 540" />
+  </g>
+  <text x="400" y="518" text-anchor="middle" font-family="Archivo, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">MULTICANCHA · RECUBRIMIENTO EPÓXICO · ARICA</text>
+</svg>
