@@ -85,7 +85,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-20 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-20 md:h-24 flex items-center justify-between gap-8">
         <button
           type="button"
           onClick={() => {

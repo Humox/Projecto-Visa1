@@ -45,6 +45,13 @@ export default function App() {
     initial.section ?? 'inicio'
   );
   const [preselectedService, setPreselectedService] = useState<ServiceName | ''>('');
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+
+  useEffect(() => {
+    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+  }, []);
 
   const updateHash = useCallback((targetHash: string) => {
     if (window.location.hash === targetHash) return;
@@ -182,6 +189,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+      {gmpQuotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
       <Header
         currentRoute={currentRoute}
         activeHomeSection={activeHomeSection}
