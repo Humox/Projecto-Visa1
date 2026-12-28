@@ -1,0 +1,6 @@
+{
+  "name": "VIZA INGENIERÍA SPA",
+  "description": "Ingeniería y construcción para la industria y la minería. Obras civiles, ingeniería de detalle, soldadura HDPE, fibra de vidrio FRP y mantenimiento minero con atención 24 horas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
