@@ -46,51 +46,61 @@ export default function App() {
   );
   const [preselectedService, setPreselectedService] = useState<ServiceName | ''>('');
 
-  const navigateHomeSection = useCallback((section: HomeSectionId) => {
-    setCurrentRoute('home');
-    setActiveHomeSection(section);
-    const targetHash = `#${section}`;
-    if (window.location.hash !== targetHash) {
+  const updateHash = useCallback((targetHash: string) => {
+    if (window.location.hash === targetHash) return;
+    try {
       window.history.pushState(null, '', targetHash);
+    } catch {
+      window.location.hash = targetHash;
     }
-    requestAnimationFrame(() => {
-      if (section === 'inicio') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const el = document.getElementById(section);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
   }, []);
 
-  const navigateRoute = useCallback((route: PageRoute, service?: ServiceName) => {
-    if (service) {
-      setPreselectedService(service);
-    }
-    setCurrentRoute(route);
-    const targetHash =
-      route === 'about-services'
-        ? '#nosotros-servicios'
-        : route === 'contact'
-        ? '#cotizar'
-        : '#inicio';
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigateHomeSection = useCallback(
+    (section: HomeSectionId) => {
+      setCurrentRoute('home');
+      setActiveHomeSection(section);
+      updateHash(`#${section}`);
+      requestAnimationFrame(() => {
+        if (section === 'inicio') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const el = document.getElementById(section);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    },
+    [updateHash]
+  );
 
-  const openProjectDetail = useCallback((projectId: string) => {
-    setSelectedProjectId(projectId);
-    setCurrentRoute('project-detail');
-    const targetHash = `#proyecto/${projectId}`;
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigateRoute = useCallback(
+    (route: PageRoute, service?: ServiceName) => {
+      if (service) {
+        setPreselectedService(service);
+      }
+      setCurrentRoute(route);
+      const targetHash =
+        route === 'about-services'
+          ? '#nosotros-servicios'
+          : route === 'contact'
+          ? '#cotizar'
+          : '#inicio';
+      updateHash(targetHash);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [updateHash]
+  );
+
+  const openProjectDetail = useCallback(
+    (projectId: string) => {
+      setSelectedProjectId(projectId);
+      setCurrentRoute('project-detail');
+      updateHash(`#proyecto/${projectId}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [updateHash]
+  );
 
   useEffect(() => {
     if (initial.route === 'home' && initial.section && initial.section !== 'inicio') {
