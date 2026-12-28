@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, MessageSquare, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MessageSquare, Send } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
 import type { QuoteSubmission } from '../types';
 
@@ -119,6 +119,18 @@ export function QuoteForm({
         }\nServicio: ${submittedRecord.servicio}\nDetalle: ${submittedRecord.mensaje}`
       )}`
     : COMPANY_INFO.whatsappHref;
+
+  const mailtoSummaryHref = submittedRecord
+    ? `${COMPANY_INFO.emailHref}?subject=${encodeURIComponent(
+        `Cotización ${submittedRecord.id} — ${submittedRecord.servicio}`
+      )}&body=${encodeURIComponent(
+        `Nombre: ${submittedRecord.nombre}\n${
+          submittedRecord.empresa ? `Empresa: ${submittedRecord.empresa}\n` : ''
+        }Correo: ${submittedRecord.correo}\nTeléfono: ${submittedRecord.telefono}\nServicio: ${
+          submittedRecord.servicio
+        }\n\nMensaje:\n${submittedRecord.mensaje}`
+      )}`
+    : COMPANY_INFO.emailHref;
 
   const inputBaseClass =
     'w-full rounded border bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-150';
@@ -276,7 +288,7 @@ export function QuoteForm({
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-gutter-sm pl-7">
+          <div className="flex flex-wrap items-center gap-gutter-md pl-7">
             <a
               href={whatsappSummaryHref}
               target="_blank"
@@ -284,7 +296,14 @@ export function QuoteForm({
               className="inline-flex items-center gap-gutter-xs font-label text-label-md text-whatsapp-green hover:text-light-primary transition-colors duration-150"
             >
               <MessageSquare className="w-4 h-4" aria-hidden="true" />
-              <span>Enviar también por WhatsApp</span>
+              <span>Enviar por WhatsApp</span>
+            </a>
+            <a
+              href={mailtoSummaryHref}
+              className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:text-light-primary transition-colors duration-150"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>Enviar por correo</span>
             </a>
           </div>
         </div>

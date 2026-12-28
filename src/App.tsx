@@ -49,7 +49,10 @@ export default function App() {
   const navigateHomeSection = useCallback((section: HomeSectionId) => {
     setCurrentRoute('home');
     setActiveHomeSection(section);
-    window.history.replaceState(null, '', `#${section}`);
+    const targetHash = `#${section}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
     requestAnimationFrame(() => {
       if (section === 'inicio') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -67,12 +70,14 @@ export default function App() {
       setPreselectedService(service);
     }
     setCurrentRoute(route);
-    if (route === 'about-services') {
-      window.history.replaceState(null, '', '#nosotros-servicios');
-    } else if (route === 'contact') {
-      window.history.replaceState(null, '', '#cotizar');
-    } else if (route === 'home') {
-      window.history.replaceState(null, '', '#inicio');
+    const targetHash =
+      route === 'about-services'
+        ? '#nosotros-servicios'
+        : route === 'contact'
+        ? '#cotizar'
+        : '#inicio';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -80,22 +85,49 @@ export default function App() {
   const openProjectDetail = useCallback((projectId: string) => {
     setSelectedProjectId(projectId);
     setCurrentRoute('project-detail');
-    window.history.replaceState(null, '', `#proyecto/${projectId}`);
+    const targetHash = `#proyecto/${projectId}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
+    if (initial.route === 'home' && initial.section && initial.section !== 'inicio') {
+      const el = document.getElementById(initial.section);
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+    // Run only once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const syncFromHash = () => {
       const parsed = parseHashRoute();
       setCurrentRoute(parsed.route);
       if (parsed.route === 'project-detail') {
         setSelectedProjectId(parsed.projectId);
-      } else if (parsed.section) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else if (parsed.route === 'home' && parsed.section) {
         setActiveHomeSection(parsed.section);
+        requestAnimationFrame(() => {
+          const el = document.getElementById(parsed.section!);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
 
   useEffect(() => {
